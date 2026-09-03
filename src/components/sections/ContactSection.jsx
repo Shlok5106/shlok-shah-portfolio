@@ -109,7 +109,7 @@ export default function ContactSection({ onOpenResumeModal }) {
                   <motion.a
                     whileTap={{ scale: 0.96 }}
                     href={profileData.resumePath}
-                    download="SHLOK_SHAH_RESUME.pdf"
+                    download="Resume_Shlok_Shah.pdf"
                     className="flex-1 py-3.5 rounded-xl btn-bw-secondary text-center flex items-center justify-center gap-1.5 font-bold"
                   >
                     <Download className="w-3.5 h-3.5" />
@@ -123,7 +123,7 @@ export default function ContactSection({ onOpenResumeModal }) {
                     href={profileData.socials.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-3.5 rounded-xl bg-[#000000] text-white border border-[#333333] hover:border-white transition-all text-center flex items-center justify-center gap-2 font-mono"
+                    className="social-icon-btn flex-1 py-3.5 rounded-xl bg-[#000000] text-white border border-[#333333] hover:border-white transition-all text-center flex items-center justify-center gap-2 font-mono"
                   >
                     <GithubIcon className="w-4 h-4" />
                     GITHUB
@@ -134,7 +134,7 @@ export default function ContactSection({ onOpenResumeModal }) {
                     href={profileData.socials.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-3.5 rounded-xl bg-[#000000] text-white border border-[#333333] hover:border-white transition-all text-center flex items-center justify-center gap-2 font-mono"
+                    className="social-icon-btn flex-1 py-3.5 rounded-xl bg-[#000000] text-white border border-[#333333] hover:border-white transition-all text-center flex items-center justify-center gap-2 font-mono"
                   >
                     <LinkedinIcon className="w-4 h-4" />
                     LINKEDIN

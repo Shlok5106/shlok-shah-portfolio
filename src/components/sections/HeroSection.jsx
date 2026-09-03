@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Download } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../ui/Icons';
 import { profileData } from '../../data/profileData';
@@ -10,6 +10,9 @@ const techBadges = [
 ];
 
 export default function HeroSection({ onOpenResumeModal }) {
+  const { scrollY } = useScroll();
+  const parallaxY = useTransform(scrollY, [0, 500], [0, 40]);
+
   const handleScrollToWork = (e) => {
     e.preventDefault();
     const elem = document.getElementById('projects');
@@ -22,6 +25,7 @@ export default function HeroSection({ onOpenResumeModal }) {
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
+        style={{ y: parallaxY }}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-10 relative z-10"
       >
         
@@ -57,7 +61,7 @@ export default function HeroSection({ onOpenResumeModal }) {
         {/* Technologies List */}
         <motion.div variants={fadeInUp} custom={3} className="flex flex-wrap items-center gap-2 pt-1 font-mono text-xs">
           {techBadges.map((tech, idx) => (
-            <span key={idx} className="px-3 py-1 rounded-xl bg-[#0A0A0A] border border-[#333333] text-[#CCCCCC]">
+            <span key={idx} className="px-3 py-1 rounded-xl bg-[#0A0A0A] border border-[#333333] text-[#CCCCCC] transition-colors hover:border-white">
               {tech}
             </span>
           ))}
@@ -91,7 +95,7 @@ export default function HeroSection({ onOpenResumeModal }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="p-3.5 rounded-xl bg-[#0A0A0A] border border-[#333333] hover:border-white text-white hover:text-black hover:bg-white transition-all flex items-center justify-center"
+              className="social-icon-btn p-3.5 rounded-xl bg-[#0A0A0A] border border-[#333333] hover:border-white text-white hover:text-black hover:bg-white transition-all flex items-center justify-center"
             >
               <GithubIcon className="w-4 h-4" />
             </a>
@@ -101,7 +105,7 @@ export default function HeroSection({ onOpenResumeModal }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className="p-3.5 rounded-xl bg-[#0A0A0A] border border-[#333333] hover:border-white text-white hover:text-black hover:bg-white transition-all flex items-center justify-center"
+              className="social-icon-btn p-3.5 rounded-xl bg-[#0A0A0A] border border-[#333333] hover:border-white text-white hover:text-black hover:bg-white transition-all flex items-center justify-center"
             >
               <LinkedinIcon className="w-4 h-4" />
             </a>
@@ -134,3 +138,4 @@ export default function HeroSection({ onOpenResumeModal }) {
     </section>
   );
 }
+

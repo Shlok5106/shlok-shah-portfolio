@@ -56,7 +56,7 @@ export default function SkillsSection() {
                 {cat.title}
               </span>
 
-              <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-4" onMouseLeave={() => setHoveredSkill(null)}>
                 {cat.skills.map((skill) => {
                   const isHovered = hoveredSkill === skill;
                   const isDimmed = hoveredSkill !== null && !isHovered;
@@ -66,11 +66,13 @@ export default function SkillsSection() {
                       key={skill}
                       onMouseEnter={() => setHoveredSkill(skill)}
                       onMouseLeave={() => setHoveredSkill(null)}
+                      onTouchStart={() => setHoveredSkill(skill)}
+                      onTouchEnd={() => setTimeout(() => setHoveredSkill(null), 1000)}
                       animate={{
-                        scale: isHovered ? 1.05 : 1,
+                        scale: isHovered ? 1.04 : 1,
                         x: isHovered ? 4 : 0,
-                        opacity: isHovered ? 1 : isDimmed ? 0.35 : 0.8,
-                        color: isHovered ? '#ffffff' : isDimmed ? '#333333' : '#B5B5B5',
+                        opacity: isHovered ? 1 : isDimmed ? 0.35 : 0.85,
+                        color: isHovered ? '#ffffff' : isDimmed ? '#444444' : '#B5B5B5',
                       }}
                       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                       className="font-heading font-extrabold cursor-pointer uppercase tracking-tight text-xl sm:text-3xl select-none"
@@ -88,3 +90,4 @@ export default function SkillsSection() {
     </section>
   );
 }
+

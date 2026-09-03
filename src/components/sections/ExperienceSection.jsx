@@ -32,6 +32,7 @@ export default function ExperienceSection() {
                 variants={fadeInUp}
                 custom={eIdx + 1}
                 whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                 className="p-8 sm:p-12 rounded-3xl bg-[#0A0A0A] border border-[#333333] hover:border-white transition-colors space-y-8 group relative overflow-hidden"
               >
@@ -77,7 +78,7 @@ export default function ExperienceSection() {
                   {item.skillsUsed.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="px-3 py-1 rounded-xl text-xs font-mono bg-[#000000] text-[#B5B5B5] border border-[#333333]"
+                      className="px-3 py-1 rounded-xl text-xs font-mono bg-[#000000] text-[#B5B5B5] border border-[#333333] hover:border-white transition-colors"
                     >
                       {skill}
                     </span>

@@ -76,7 +76,7 @@ export default function ResumeModal({ onClose }) {
 
               <a
                 href={profileData.resumePath}
-                download="SHLOK_SHAH_RESUME.pdf"
+                download="Resume_Shlok_Shah.pdf"
                 className="px-3.5 py-2 rounded-xl btn-bw-secondary flex items-center gap-1.5 text-xs font-bold"
               >
                 <Download className="w-3.5 h-3.5" />

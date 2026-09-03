@@ -31,7 +31,7 @@ export default function Footer() {
             <a href={profileData.socials.email} className="hover:text-white transition-colors uppercase tracking-wider">
               EMAIL
             </a>
-            <a href={profileData.resumePath} download="SHLOK_SHAH_RESUME.pdf" className="hover:text-white transition-colors uppercase tracking-wider">
+            <a href={profileData.resumePath} download="Resume_Shlok_Shah.pdf" className="hover:text-white transition-colors uppercase tracking-wider">
               RESUME
             </a>
           </div>

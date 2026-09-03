@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { profileData } from '../../data/profileData';
-import { fadeInUp, staggerContainer } from '../../utils/motionVariants';
+import { fadeInUp, scaleIn, staggerContainer } from '../../utils/motionVariants';
 
 export default function EducationSection() {
   return (
@@ -25,7 +25,13 @@ export default function EducationSection() {
         </motion.div>
 
         {/* Primary Education Focus */}
-        <motion.div variants={fadeInUp} custom={1} className="p-8 sm:p-14 rounded-3xl bg-white border border-[#DDDDDD] space-y-8">
+        <motion.div
+          variants={scaleIn}
+          custom={1}
+          whileHover={{ y: -2 }}
+          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="p-8 sm:p-14 rounded-3xl bg-white border border-[#DDDDDD] hover:border-black transition-colors space-y-8"
+        >
           
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-[#DDDDDD] pb-6 font-sans">
             <div>
@@ -70,3 +76,4 @@ export default function EducationSection() {
     </section>
   );
 }
+

@@ -5,7 +5,7 @@ export const profileData = {
   location: "India",
   email: "shlokshah5106@gmail.com",
   phone: "+91 8866686993",
-  resumePath: "/SHLOK_SHAH_RESUME.pdf",
+  resumePath: "/Resume_Shlok Shah.pdf",
   socials: {
     github: "https://github.com/Shlok5106",
     linkedin: "https://www.linkedin.com/in/shlokshah5106/",

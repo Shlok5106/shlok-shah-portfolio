@@ -77,7 +77,7 @@ export default function Navbar({ onOpenResumeModal }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="p-2.5 rounded-xl text-white bg-black border border-[#333333] hover:bg-white hover:text-black transition-all flex items-center justify-center"
+            className="social-icon-btn p-2.5 rounded-xl text-white bg-black border border-[#333333] hover:bg-white hover:text-black transition-all flex items-center justify-center"
           >
             <GithubIcon className="w-4 h-4" />
           </a>
@@ -87,7 +87,7 @@ export default function Navbar({ onOpenResumeModal }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="p-2.5 rounded-xl text-white bg-black border border-[#333333] hover:bg-white hover:text-black transition-all flex items-center justify-center"
+            className="social-icon-btn p-2.5 rounded-xl text-white bg-black border border-[#333333] hover:bg-white hover:text-black transition-all flex items-center justify-center"
           >
             <LinkedinIcon className="w-4 h-4" />
           </a>
@@ -95,7 +95,7 @@ export default function Navbar({ onOpenResumeModal }) {
           <a
             href="mailto:shlokshah5106@gmail.com"
             aria-label="Email"
-            className="p-2.5 rounded-xl text-white bg-black border border-[#333333] hover:bg-white hover:text-black transition-all flex items-center justify-center"
+            className="social-icon-btn p-2.5 rounded-xl text-white bg-black border border-[#333333] hover:bg-white hover:text-black transition-all flex items-center justify-center"
           >
             <Mail className="w-4 h-4" />
           </a>
@@ -103,7 +103,7 @@ export default function Navbar({ onOpenResumeModal }) {
           <motion.button
             whileTap={{ scale: 0.96 }}
             onClick={onOpenResumeModal}
-            className="ml-1 px-4 py-2.5 rounded-xl font-sans text-xs font-bold text-white bg-black border border-white hover:bg-white hover:text-black transition-all uppercase tracking-wider"
+            className="ml-1 px-4 py-2.5 rounded-xl font-sans text-xs font-bold text-white bg-black border border-white hover:bg-white hover:text-black transition-all uppercase tracking-wider social-icon-btn"
           >
             RESUME
           </motion.button>

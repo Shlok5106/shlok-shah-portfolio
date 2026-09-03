@@ -80,6 +80,7 @@
 /* Navbar Link Underline Animation */
 .nav-link-item {
   position: relative;
+  transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .nav-link-item::after {
   content: '';
@@ -101,11 +102,12 @@
 .arrow-shift {
   display: inline-block;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 .group:hover .arrow-shift,
 button:hover .arrow-shift,
 a:hover .arrow-shift {
-  transform: translateX(5px);
+  transform: translateX(7px);
 }
 
 /* Typography Clamps */
@@ -127,33 +129,41 @@ a:hover .arrow-shift {
   font-family: 'Manrope', sans-serif;
 }
 
-/* Inverting B&W Buttons */
+/* Inverting B&W Buttons with Subtle Hover Lift */
 .btn-bw-primary {
   background-color: #ffffff;
   color: #000000;
   border: 1px solid #ffffff;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   font-weight: 700;
   text-transform: uppercase;
+  will-change: transform;
 }
-.btn-bw-primary:hover {
-  background-color: #000000;
-  color: #ffffff;
-  border-color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  .btn-bw-primary:hover {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+  }
 }
 
 .btn-bw-secondary {
   background-color: #000000;
   color: #ffffff;
   border: 1px solid #ffffff;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   font-weight: 700;
   text-transform: uppercase;
+  will-change: transform;
 }
-.btn-bw-secondary:hover {
-  background-color: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  .btn-bw-secondary:hover {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+  }
 }
 
 /* Dark on White Section Buttons */
@@ -161,14 +171,29 @@ a:hover .arrow-shift {
   background-color: #000000;
   color: #ffffff;
   border: 1px solid #000000;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   font-weight: 700;
   text-transform: uppercase;
+  will-change: transform;
 }
-.btn-bw-on-white:hover {
-  background-color: #ffffff;
-  color: #000000;
-  border-color: #000000;
+@media (hover: hover) and (pointer: fine) {
+  .btn-bw-on-white:hover {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #000000;
+    transform: translateY(-2px);
+  }
+}
+
+/* Social Icon Hover micro-interaction */
+.social-icon-btn {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .social-icon-btn:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* Desktop Custom Cursor */
@@ -189,6 +214,7 @@ a:hover .arrow-shift {
     z-index: 9999;
     transform: translate(-50%, -50%);
     transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+    will-change: transform, left, top;
   }
 
   .cursor-follower {
@@ -211,6 +237,7 @@ a:hover .arrow-shift {
     letter-spacing: 0.08em;
     color: #000000;
     text-transform: uppercase;
+    will-change: transform, left, top;
   }
 
   .cursor-follower.hover-project {
@@ -228,6 +255,16 @@ a:hover .arrow-shift {
   }
 }
 
+/* Touch device fallback & Mobile override */
+@media (pointer: coarse), (hover: none) {
+  body {
+    cursor: auto !important;
+  }
+  .cursor-dot, .cursor-follower {
+    display: none !important;
+  }
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -239,8 +276,10 @@ a:hover .arrow-shift {
   .cursor-dot, .cursor-follower {
     display: none !important;
   }
-  .arrow-shift, .nav-link-item::after, .status-pulse-dot {
+  .arrow-shift, .nav-link-item::after, .status-pulse-dot, .btn-bw-primary, .btn-bw-secondary, .btn-bw-on-white, .social-icon-btn {
     transition: none !important;
     animation: none !important;
+    transform: none !important;
   }
 }
+

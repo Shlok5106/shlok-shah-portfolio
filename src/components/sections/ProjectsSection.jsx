@@ -33,7 +33,8 @@ export default function ProjectsSection({ onSelectProject }) {
               key={project.id}
               variants={fadeInUp}
               custom={pIdx + 1}
-              whileHover={{ y: -4 }}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               data-cursor="project"
               data-cursor-text="VIEW"
@@ -61,7 +62,7 @@ export default function ProjectsSection({ onSelectProject }) {
 
               {/* Title & Overview */}
               <div className="space-y-4">
-                <h3 className="font-heading font-extrabold text-3xl sm:text-5xl text-white group-hover:text-[#CCCCCC] transition-colors tracking-tight uppercase">
+                <h3 className="font-heading font-extrabold text-3xl sm:text-5xl text-white group-hover:text-[#CCCCCC] transition-colors transition-transform duration-300 group-hover:translate-x-1.5 tracking-tight uppercase">
                   {project.title}
                 </h3>
                 <p className="text-base sm:text-lg text-[#B5B5B5] max-w-3xl leading-relaxed font-sans">

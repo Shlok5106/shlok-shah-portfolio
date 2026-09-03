@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { profileData } from '../../data/profileData';
-import { fadeInUp, staggerContainer } from '../../utils/motionVariants';
+import { fadeInUp, slideInLeft, slideInRight, staggerContainer } from '../../utils/motionVariants';
 
 export default function AboutSection() {
   return (
@@ -27,23 +27,23 @@ export default function AboutSection() {
         {/* Asymmetric Editorial Composition */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start font-sans">
           
-          <motion.div variants={fadeInUp} custom={1} className="lg:col-span-7 space-y-8 text-[#444444] text-lg sm:text-xl leading-relaxed">
-            <p className="p-8 rounded-2xl bg-white border border-[#DDDDDD] text-[#000000]">
+          <motion.div variants={slideInLeft} custom={1} className="lg:col-span-7 space-y-8 text-[#444444] text-lg sm:text-xl leading-relaxed">
+            <p className="p-8 rounded-2xl bg-white border border-[#DDDDDD] text-[#000000] transition-colors hover:border-black">
               I am a B.Tech Information Technology student at <strong className="text-black font-extrabold">Indus University</strong> (expected graduation May 2027), currently maintaining an academic GPA of <strong className="text-black font-extrabold">8.5 / 10</strong>.
             </p>
 
-            <p className="p-8 rounded-2xl bg-white border border-[#DDDDDD] text-[#444444]">
+            <p className="p-8 rounded-2xl bg-white border border-[#DDDDDD] text-[#444444] transition-colors hover:border-black">
               My practical experience covers software development, web tools, data analytics, IoT hardware sensors, and Android applications. I am currently interning as a MERN Stack Developer at <strong className="text-black font-extrabold">Radixweb</strong> while expanding my knowledge in Machine Learning.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="p-6 rounded-2xl bg-white border border-[#DDDDDD] space-y-1 font-mono text-xs">
+              <div className="p-6 rounded-2xl bg-white border border-[#DDDDDD] space-y-1 font-mono text-xs transition-colors hover:border-black">
                 <span className="text-[#777777] uppercase block font-bold">CURRENT INTERNSHIP</span>
                 <h4 className="font-heading font-extrabold text-black text-base">Radixweb</h4>
                 <p className="text-[#444444]">MERN Stack Intern (July 2026 – Present)</p>
               </div>
 
-              <div className="p-6 rounded-2xl bg-white border border-[#DDDDDD] space-y-1 font-mono text-xs">
+              <div className="p-6 rounded-2xl bg-white border border-[#DDDDDD] space-y-1 font-mono text-xs transition-colors hover:border-black">
                 <span className="text-[#777777] uppercase block font-bold">EDUCATION</span>
                 <h4 className="font-heading font-extrabold text-black text-base">Indus University</h4>
                 <p className="text-[#444444]">B.Tech IT (GPA: 8.5 / 10)</p>
@@ -52,8 +52,8 @@ export default function AboutSection() {
           </motion.div>
 
           {/* Right Sidebar Metadata */}
-          <motion.div variants={fadeInUp} custom={2} className="lg:col-span-5">
-            <div className="p-8 rounded-3xl bg-white border border-[#DDDDDD] space-y-6 font-mono text-xs">
+          <motion.div variants={slideInRight} custom={2} className="lg:col-span-5">
+            <div className="p-8 rounded-3xl bg-white border border-[#DDDDDD] space-y-6 font-mono text-xs transition-colors hover:border-black">
               
               <div className="border-b border-[#DDDDDD] pb-4">
                 <span className="font-bold text-black uppercase tracking-wider block text-sm font-heading">
@@ -102,3 +102,4 @@ export default function AboutSection() {
     </section>
   );
 }
+

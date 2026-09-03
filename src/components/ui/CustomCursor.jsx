@@ -8,11 +8,13 @@ export default function CustomCursor() {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
+    const checkDisabled = () => {
+      const isCoarse = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+      const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setIsMobile(isCoarse || isReducedMotion);
     };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
+    checkDisabled();
+    window.addEventListener('resize', checkDisabled);
 
     const handleMouseMove = (e) => {
       setPosition({ x: e.clientX, y: e.clientY });
@@ -20,7 +22,7 @@ export default function CustomCursor() {
       // Smooth lerp follower position
       setTimeout(() => {
         setFollowerPos({ x: e.clientX, y: e.clientY });
-      }, 40);
+      }, 30);
 
       // Check hover target data attributes
       const target = e.target.closest('[data-cursor]');
@@ -37,7 +39,7 @@ export default function CustomCursor() {
 
     window.addEventListener('mousemove', handleMouseMove);
     return () => {
-      window.removeEventListener('resize', checkMobile);
+      window.removeEventListener('resize', checkDisabled);
       window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);

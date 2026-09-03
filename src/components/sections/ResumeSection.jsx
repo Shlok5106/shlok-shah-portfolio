@@ -44,7 +44,7 @@ export default function ResumeSection({ onOpenResumeModal }) {
               <motion.a
                 whileTap={{ scale: 0.96 }}
                 href={profileData.resumePath}
-                download="SHLOK_SHAH_RESUME.pdf"
+                download="Resume_Shlok_Shah.pdf"
                 className="w-full py-4 px-6 rounded-2xl btn-bw-secondary flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" />
