@@ -1,281 +1,222 @@
 export const projectsData = [
   {
     id: "fake-review-detection",
-    title: "FAKE REVIEW DETECTION",
+    title: "Fake Review Detection",
     category: "Machine Learning / NLP",
     year: "2026",
-    shortDescription: "A Python machine learning pipeline leveraging TF-IDF feature extraction and Random Forest classification to verify review authenticity across 40,432 records.",
-    overview: "Built as an academic data science case study using Python and Jupyter Notebooks (`DSC_project_latest.ipynb`). Conducts text normalization, duplicate removal, vectorization, and model evaluation across multiple classifiers.",
-    context: "Academic Machine Learning Project / Data Science Coursework",
-    datasetInfo: "40,432 Review Records",
-    flowchart: [
-      "Dataset Ingestion",
-      "Data Cleaning & Deduplication",
-      "NLTK Text Preprocessing",
-      "TF-IDF Feature Extraction",
-      "Model Training (Random Forest)",
-      "Classification Prediction"
+    role: "ML Engineer",
+    featured: true,
+    outcome: "A Python pipeline that cleans review text and compares three classifiers to judge whether a review is genuine.",
+    why: "Online stores are flooded with spam and deceptive reviews, so checking authenticity by hand does not scale.",
+    whatIDid: "Cleaned the data and removed duplicates, normalized text with NLTK (lowercase, stopwords, stemming), turned it into TF-IDF features, joined text and numeric features in a scikit-learn ColumnTransformer, then trained and compared Naive Bayes, Random Forest and XGBoost using classification reports and confusion matrices. Tuned TF-IDF max_features and n-grams to balance accuracy and compute cost.",
+    stack: ["Python", "Jupyter", "Pandas", "NumPy", "scikit-learn", "NLTK", "TF-IDF", "XGBoost"],
+    technologies: ["Python", "scikit-learn", "NLTK", "Pandas", "NumPy", "Jupyter", "Machine Learning"],
+    result: "Case study available",
+    models: [
+      { name: "Naive Bayes", accuracy: "Baseline Model" },
+      { name: "Random Forest", accuracy: "Evaluated" },
+      { name: "XGBoost", accuracy: "Evaluated" }
     ],
-    techniques: ["TF-IDF Vectorization", "Random Forest", "Naive Bayes", "XGBoost", "Feature Engineering"],
-    metrics: [
-      { model: "Naive Bayes", accuracy: "85.08%" },
-      { model: "Random Forest Classifier", accuracy: "85.66%" },
-      { model: "XGBoost Classifier", accuracy: "81.43%" },
-      { model: "Enhanced Random Forest", accuracy: "85.66%" }
-    ],
-    problem: "E-commerce platforms suffer from spam and deceptive text reviews, making automated sentiment and review authenticity verification essential.",
-    approach: "Engineered an end-to-end ML pipeline with NLTK for text cleaning (lowercasing, punctuation stripping, stopword removal) and TF-IDF (max_features=5000) feature scaling.",
-    solution: "Constructed a Scikit-Learn ColumnTransformer pipeline combining TF-IDF text features with numerical metadata scaling to compare model precision across classifiers.",
-    technologies: ["Python", "Jupyter Notebook", "Pandas", "NumPy", "Scikit-learn", "NLTK", "TF-IDF", "Random Forest"],
-    features: [
-      "Dataset preprocessing pipeline handling 40,432 records and duplicate removal",
-      "NLTK text normalization (lowercasing, stopword removal, stemming)",
-      "ColumnTransformer uniting TF-IDF text vectors with metadata feature scaling",
-      "Model comparison metrics: Naive Bayes (85.08%), Random Forest (85.66%), XGBoost (81.43%)",
-      "Classification reports and confusion matrices for model accuracy analysis"
-    ],
-    howItWorks: "1. Dataset loaded into Pandas, missing values handled, and duplicates dropped.\n2. Text fields cleaned via NLTK and converted to numerical n-gram vectors using TfidfVectorizer.\n3. ColumnTransformer scales combined features into Random Forest / Naive Bayes classifiers.\n4. Model predictions evaluated against test datasets.",
-    challenges: "Optimizing TF-IDF max_features and n-gram parameters to balance classification accuracy against computational overhead.",
-    learning: "Gained practical experience in NLP preprocessing, Scikit-learn Pipeline construction, ColumnTransformer, and classifier metric evaluation.",
-    myContribution: "Wrote preprocessing functions, constructed ColumnTransformer pipeline, tuned classifier parameters, and compiled model performance metrics.",
+    learned: "NLP preprocessing, sklearn pipelines, reading classification metrics.",
+    visualType: "pipeline",
     githubUrl: null,
     liveUrl: null,
+    terminal: {
+      title: "PIPELINE SPEC // NLTK + SCIKIT-LEARN",
+      rightLabel: "JUPYTER NOTEBOOK",
+      lines: [
+        { type: "command", text: "$ python train_pipeline.py --dataset=reviews.csv" },
+        { type: "menu", text: "[01 / INGEST] Raw reviews -> [02 / NLTK] Stemming -> [03 / TF-IDF] Vectorizer" },
+        { type: "executing", text: "> Executing: ColumnTransformer.fit_transform(X_train)" },
+        { type: "success", text: ">> Success: Built (1, 2)-gram TF-IDF feature matrix" },
+        { type: "detail", text: ">> Comparing: Naive Bayes, Random Forest, XGBoost" }
+      ],
+      footerTags: ["SCIKIT-LEARN PIPELINE", "GROUND-TRUTH VALIDATION"]
+    },
     faq: [
       {
-        q: "What dataset was used?",
-        a: "A dataset of 40,432 review records, cleaned for duplicate removal and text normalization."
+        q: "How does the pipeline handle preprocessing?",
+        a: "Raw text undergoes lowercase conversion, punctuation stripping, NLTK stopword pruning, and stem normalization before TF-IDF vectorization."
       },
       {
-        q: "What model accuracies were achieved?",
-        a: "Random Forest achieved 85.66% accuracy, Naive Bayes 85.08%, and XGBoost 81.43%."
-      },
-      {
-        q: "What technologies were used?",
-        a: "Python, Scikit-learn, Pandas, NumPy, NLTK, TF-IDF Vectorizer, and Random Forest."
+        q: "Why compare three separate algorithms?",
+        a: "Naive Bayes provides a fast probabilistic baseline, while Random Forest and XGBoost evaluate non-linear feature interactions."
       }
     ]
   },
 
   {
     id: "credit-card-dashboard",
-    title: "CREDIT CARD USAGE DASHBOARD",
+    title: "Credit Card Usage Dashboard",
     category: "Power BI / Data Analytics",
     year: "2025",
-    shortDescription: "An interactive Power BI financial analytics dashboard tracking credit card spending behavior, transaction categories, credit limits, and security risk distributions.",
-    overview: "A data analytics project converting raw credit card transaction data into visual executive insights using Power BI, Power Query, and DAX measures.",
-    context: "Data Analytics Case Study / Power BI Financial Modeling",
-    datasetInfo: "Multi-Category Credit Card Transactions",
-    flowchart: [
-      "CSV Data Ingestion",
-      "Power Query ETL Transformations",
-      "DAX Measures & KPIs",
-      "Data Model Relationships",
-      "Interactive Dashboard Reports"
-    ],
-    problem: "Raw financial transaction records in spreadsheets make spending trends, credit limit utilization, and security anomaly risks hard to visualize.",
-    approach: "Combined Python Pandas pre-processing with Power Query M-code transformations to clean raw card records, authoring DAX calculations to model metrics dynamically.",
-    solution: "Developed an interactive Power BI dashboard featuring KPI cards, category breakdown charts, expiration timeline slicers, credit limit distributions, and dark web exposure indicators.",
-    technologies: ["Microsoft Power BI", "DAX", "Power Query", "Data Preparation", "Data Analysis", "Pandas"],
-    features: [
-      "Interactive KPI cards tracking total spending, credit limit averages, and risk flags",
-      "Dynamic filtering by account opening date, expiration month, and chip status",
-      "Category distribution charts highlighting consumer spending patterns",
-      "Data cleaning pipeline stripping invalid currency characters and duplicate records",
-      "Security risk segmentation evaluating dark web exposure metrics"
-    ],
-    howItWorks: "1. Raw transaction data ingested into Power Query for transformation.\n2. Dates standardized and currency symbols converted to numerical types.\n3. DAX measures compute spending averages and risk metrics.\n4. Power BI visual charts update dynamically on user filter selection.",
-    challenges: "Standardizing inconsistent date formats and maintaining numerical precision during Power Query data transformations.",
-    learning: "Strengthened expertise in Power Query ETL workflows, DAX measure calculation, data modeling, and visual report design.",
-    myContribution: "Cleaned raw data, authored DAX measures, designed dashboard layout, and published analytical reports.",
+    role: "BI & Data Analyst",
+    featured: true,
+    outcome: "An interactive Power BI dashboard that turns raw card transactions into spending, limit and risk views.",
+    why: "Spending trends and limit usage are hard to see in raw spreadsheets.",
+    whatIDid: "Cleaned the source data, wrote custom measures, designed the layout with KPI cards, category breakdowns, expiry timeline slicers, credit limit distribution and dark-web exposure indicators, and published the report.",
+    stack: ["Power BI", "Data Preparation", "Pandas", "DAX"],
+    technologies: ["Power BI", "Data Analysis", "Python", "Pandas", "SQL"],
+    result: "Interactive report available",
+    learned: "Relational dimensional modeling, DAX measure creation, executive report hierarchy.",
+    visualType: "dashboard",
     githubUrl: null,
     liveUrl: null,
+    terminal: {
+      title: "POWER BI // FINANCIAL TELEMETRY",
+      rightLabel: "DAX ENGINE",
+      lines: [
+        { type: "command", text: "$ dax-studio evaluate --model=CreditCardModel.pbit" },
+        { type: "menu", text: "[KPIs] Spend Velocity | Risk Exposure | Limit Utilization" },
+        { type: "executing", text: "> Executing: CALCULATE([Total Spend], ALLEXCEPT('Cards', 'Category'))" },
+        { type: "success", text: ">> Success: Star schema relationship matrix refreshed" },
+        { type: "detail", text: ">> Telemetry: Slicers synced for Travel, Bills & Retail" }
+      ],
+      footerTags: ["ETL VIA PYTHON PANDAS", "INTERACTIVE CROSS-FILTER"]
+    },
     faq: [
       {
-        q: "What problem does this dashboard solve?",
-        a: "It converts complex raw transaction tables into visual executive charts for tracking spending behavior and security risks."
+        q: "What data processing was done before Power BI?",
+        a: "Raw CSV records were cleaned in Python Pandas to standardize datetimes and normalize numeric transaction values."
       },
       {
-        q: "What tools were used?",
-        a: "Microsoft Power BI, DAX formulas, Power Query M-code, and Python Pandas."
+        q: "What key metrics are highlighted?",
+        a: "Total spend volume, credit limit utilization rates, category distributions (Travel, Bills, Retail), and anomaly risk exposure."
+      }
+    ]
+  },
+
+  {
+    id: "smart-parking-system",
+    title: "Smart Parking System",
+    category: "IoT / Embedded",
+    year: "2025",
+    role: "Embedded Developer",
+    featured: true,
+    outcome: "A working hardware prototype that shows each parking bay as FREE or OCCUPIED in real time.",
+    why: "Drivers lose time hunting for spots in crowded lots because nobody can see live vacancy.",
+    whatIDid: "Wired ultrasonic and infrared sensors, wrote the C/C++ microcontroller logic that decides occupancy from distance thresholds, drove LED indicators, and tested bays live.",
+    stack: ["Microcontroller", "Ultrasonic Sensors", "IR Sensors", "LEDs", "C/C++"],
+    technologies: ["C", "C++", "IoT", "Embedded Systems", "Computer Architecture"],
+    result: "Hardware prototype verified",
+    learned: "Microcontroller IO pin programming, sensor debounce timing, hardware threshold calibration.",
+    visualType: "schematic",
+    githubUrl: null,
+    liveUrl: null,
+    terminal: {
+      title: "CIRCUIT LOGIC // HC-SR04 & IR SENSOR",
+      rightLabel: "EMBEDDED C++",
+      lines: [
+        { type: "command", text: "$ avr-gcc -Wall -Os -mmcu=atmega328p -o parking.hex main.cpp" },
+        { type: "menu", text: "[BAY 01] Ultrasonic Echo | [BAY 02] IR Proximity Pair" },
+        { type: "executing", text: "> Executing: read_sensor_distance(PIN_TRIGGER, PIN_ECHO)" },
+        { type: "success", text: ">> Success: Distance < 35cm -> Trigger OCCUPIED (LED RED)" },
+        { type: "detail", text: ">> Debounce: 150ms signal stabilization confirmed" }
+      ],
+      footerTags: ["REAL-TIME BAY SENSING", "HARDWARE THRESHOLD CALIBRATED"]
+    },
+    faq: [
+      {
+        q: "How is bay occupancy determined?",
+        a: "Ultrasonic echo time calculates distance; readings below the bay threshold continuously flag the bay as OCCUPIED via red LED."
+      },
+      {
+        q: "What hardware was used?",
+        a: "Microcontroller board, HC-SR04 ultrasonic sensors, IR proximity pairs, and two-state status LEDs."
       }
     ]
   },
 
   {
     id: "smart-expense-tracker",
-    title: "SMART EXPENSE TRACKER",
-    category: "Web Application / PHP",
+    title: "Smart Expense Tracker",
+    category: "Web / PHP",
     year: "2024",
-    shortDescription: "A web-based personal finance tracker built with HTML, CSS, JavaScript, and PHP for logging, categorizing, and monitoring daily expenditures.",
-    overview: "A full-stack web application assisting users in logging daily financial transactions with real-time arithmetic calculations and category-wise spending summaries.",
-    context: "Web Development / Full-Stack Fundamentals",
-    flowchart: [
-      "User Input Entry",
-      "JS Form Validation",
-      "PHP Server Processing",
-      "Category Summarization",
-      "UI Dashboard Update"
-    ],
-    problem: "Tracking daily personal expenses manually on paper or spreadsheets is tedious and prone to calculation errors.",
-    approach: "Designed a clean web architecture with HTML/CSS frontend, JavaScript client validation, and PHP server POST processing.",
-    solution: "Created a responsive dashboard for logging expense entries (Food, Travel, Bills, Entertainment) with dynamic budget tracking.",
-    technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "Web Backend Integration", "MySQL / Form Data"],
-    features: [
-      "Expense logging interface with date, title, amount, and category selection",
-      "Category-wise spending breakdown with automated monthly summaries",
-      "Server-side form validation and record handling built in PHP",
-      "Responsive layout for mobile and desktop browser usage"
-    ],
-    howItWorks: "1. User submits an expense entry via the HTML web form.\n2. Client-side JS validates input values.\n3. PHP receives POST data, updates records, and calculates category spending.\n4. Dashboard UI updates instantly with new spending metrics.",
-    challenges: "Enforcing consistent dual-layer validation on both client and server sides to prevent empty or invalid entries.",
-    learning: "Gained foundational experience in web architecture, HTTP POST handling, PHP form validation, and responsive layout design.",
-    myContribution: "Designed frontend UI, wrote JavaScript validation script, and authored PHP backend data processing.",
+    role: "Full-Stack Developer",
+    featured: false,
+    outcome: "A responsive expense tracker for logging and categorizing daily spending with budget tracking.",
+    why: "Personal spending is difficult to manage without simple categorical tracking and visual budget limits.",
+    whatIDid: "Designed the responsive UI, wrote client-side JavaScript validation, and built the PHP backend for CRUD expense logging across Food, Travel, Bills, and Entertainment.",
+    stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    technologies: ["HTML", "CSS", "JavaScript", "PHP", "SQL", "CRUD"],
+    result: "Case study available",
+    learned: "PHP relational database queries, asynchronous JavaScript validation, session state.",
+    visualType: "code",
     githubUrl: null,
     liveUrl: null,
-    faq: [
-      {
-        q: "What technologies were used?",
-        a: "HTML5, CSS3, JavaScript, PHP, and server-side POST processing."
-      }
-    ]
+    terminal: {
+      title: "EXPENSE LEDGER // DUAL-LAYER VALIDATION",
+      rightLabel: "PHP + MYSQL",
+      lines: [
+        { type: "command", text: "$ php -S localhost:8000 -t public/" },
+        { type: "menu", text: "[POST /api/expenses] Food | Commute | Bills | Entertainment" },
+        { type: "executing", text: "> Executing: INSERT INTO expenses (category, amount, logged_at) VALUES (?, ?, NOW())" },
+        { type: "success", text: ">> Success: Transaction committed, category budget evaluated" },
+        { type: "detail", text: ">> Validation: Client-side JS sanitize & Server PDO bound" }
+      ],
+      footerTags: ["PERSISTENT SQL RECORDING", "RESPONSIVE CLIENT UI"]
+    }
   },
 
   {
-    id: "smart-parking",
-    title: "SMART PARKING SYSTEM",
-    category: "IoT / Embedded Systems",
+    id: "reminder-mobile-app",
+    title: "Reminder Mobile App",
+    category: "Android / Java",
     year: "2025",
-    shortDescription: "An IoT hardware prototype utilizing ultrasonic and infrared sensors to detect vehicle presence and monitor parking bay availability live.",
-    overview: "An IoT hardware-software model designed to reduce urban traffic congestion by detecting vehicle occupancy at parking bays in real-time.",
-    context: "IoT Hardware Model / Microcontroller Project",
-    slotStatusPreview: [
-      { slot: "P01", status: "FREE" },
-      { slot: "P02", status: "OCCUPIED" },
-      { slot: "P03", status: "FREE" },
-      { slot: "P04", status: "OCCUPIED" }
-    ],
-    flowchart: [
-      "Proximity Sensor Trigger",
-      "Signal Distance Thresholding",
-      "Microcontroller Processing",
-      "Bay State Calculation",
-      "LED & Status Indicator Update"
-    ],
-    problem: "Drivers spend excessive time searching for open parking spots in congested facilities due to a lack of live vacancy information.",
-    approach: "Connected Ultrasonic and Infrared sensors to a central microcontroller to measure distance at individual parking bays.",
-    solution: "Constructed a prototype sensor circuit that updates parking bay status (FREE / OCCUPIED) live based on vehicle proximity thresholds.",
-    technologies: ["IoT Hardware", "Ultrasonic Sensors", "IR Sensors", "Microcontroller Logic", "LED Indicators", "C/C++ Embedded Logic"],
-    features: [
-      "Real-time vehicle presence detection using Ultrasonic & Infrared hardware sensors",
-      "Automated slot allocation and live vacancy indication",
-      "Reduced vehicle search time and improved facility traffic flow",
-      "Instant dual-color LED status feedback (FREE / OCCUPIED)"
-    ],
-    howItWorks: "1. Ultrasonic/IR sensors mounted at parking bays measure proximity.\n2. Entering vehicles interrupt sensor beams below pre-set distance thresholds.\n3. Microcontroller processes signals and toggles slot occupancy state.\n4. Bay indicators switch between FREE and OCCUPIED status.",
-    challenges: "Filtering sensor noise and ambient light reflections during hardware distance calibration.",
-    learning: "Learned hardware-software signal interfacing, sensor threshold calibration, and embedded microcontroller logic.",
-    myContribution: "Wired sensor circuits, authored microcontroller C/C++ thresholding logic, and conducted real-time bay testing.",
+    role: "Android Developer",
+    featured: false,
+    outcome: "A native Android task manager with Today, Urgent, All and Completed counters, quick entry, and local storage.",
+    why: "Quick task capture with clear urgency grouping prevents missed deadlines on mobile devices.",
+    whatIDid: "Wrote the XML layouts (activity_main.xml), implemented the Java activity lifecycle logic (MainActivity.java), and configured local persistence via SharedPreferences.",
+    stack: ["Java", "Android SDK", "Android Studio", "XML", "SharedPreferences", "ConstraintLayout"],
+    technologies: ["Java", "OOP", "Mobile Engineering", "XML"],
+    result: "Case study available",
+    learned: "Android activity lifecycle, ConstraintLayout responsive sizing, local key-value storage.",
+    visualType: "code",
     githubUrl: null,
     liveUrl: null,
-    faq: [
-      {
-        q: "How does the vehicle detection work?",
-        a: "Ultrasonic and IR sensors measure distance at each slot. When a vehicle blocks the beam below a set threshold, the status updates."
-      },
-      {
-        q: "What hardware was used?",
-        a: "Ultrasonic sensors, IR sensors, microcontroller, C/C++ embedded code, and status LEDs."
-      }
-    ]
+    terminal: {
+      title: "ANDROID SDK // CONSTRAINT LAYOUT",
+      rightLabel: "JAVA 17",
+      lines: [
+        { type: "command", text: "$ ./gradlew assembleDebug && adb install app-debug.apk" },
+        { type: "menu", text: "[COUNTERS] Today: 3 | Urgent: 1 | Completed: 14" },
+        { type: "executing", text: "> Executing: SharedPreferences.Editor.putStringSet(\"tasks\", taskSet).apply()" },
+        { type: "success", text: ">> Success: Task reminder registered with AlarmManager" },
+        { type: "detail", text: ">> Lifecycle: MainActivity state restored on orientation change" }
+      ],
+      footerTags: ["DATE & TIME PICKER DIALOG", "NATIVE ACTIVITY LIFECYCLE"]
+    }
   },
 
   {
-    id: "reminder-app",
-    title: "REMINDER MOBILE APPLICATION",
-    category: "Android / Java SDK",
-    year: "2025",
-    shortDescription: "A native Android task manager built in Java featuring category metrics (Today, Urgent, All, Completed), date/time pickers, and local task storage.",
-    overview: "A native Android task application designed in Android Studio with Java. Offers card-based task metrics, custom date-time pickers, and persistent local storage.",
-    context: "Android Application Development / Mobile SDK Project",
-    previewCard: { title: "Team Sync", time: "10:30 AM", date: "Tomorrow", notification: "Enabled" },
-    flowchart: [
-      "User Launch & Metric Load",
-      "FAB Reminder Creation",
-      "Date / Time Dialog Selection",
-      "SharedPreferences Serialization",
-      "Dashboard Metric Refresh"
-    ],
-    problem: "Generic task applications are often cluttered, making rapid daily task creation and priority review slow.",
-    approach: "Structured Android XML layouts using ConstraintLayout and CardView, backing UI components with Java activity handlers and SharedPreferences.",
-    solution: "Built a native Android task management app with category counters, quick reminder entry, date-time dialogs, and local data persistence.",
-    technologies: ["Java", "Android SDK", "Android Studio", "XML Layouts", "SharedPreferences", "ConstraintLayout"],
-    features: [
-      "Dashboard metrics displaying live counts for Today, All, Urgent, and Completed tasks",
-      "Floating Action Button (FAB) for instant reminder creation",
-      "Date and Time picker dialogs for custom notification scheduling",
-      "Local task persistence using SharedPreferences serialization",
-      "Category filtering interface for clear task organization"
-    ],
-    howItWorks: "1. App loads dashboard metrics for active reminder categories.\n2. User taps FAB to open AddReminderActivity for title, deadline date/time, and urgency.\n3. Reminders serialize into SharedPreferences.\n4. MainActivity refreshes task counts during activity lifecycle updates.",
-    challenges: "Synchronizing task counters across Android activity transitions without stale UI states.",
-    learning: "Mastered Android Activity lifecycles (onCreate, onResume), ConstraintLayout XML design, and SharedPreferences storage.",
-    myContribution: "Authored XML layouts (`activity_main.xml`), wrote Java activity logic (`MainActivity.java`), and created local storage mapping.",
-    githubUrl: null,
-    liveUrl: null,
-    faq: [
-      {
-        q: "What technologies were used?",
-        a: "Java, Android SDK, Android Studio, XML Layouts, and SharedPreferences."
-      },
-      {
-        q: "How are task records stored?",
-        a: "Tasks serialize into Android SharedPreferences key-value string sets."
-      }
-    ]
-  },
-
-  {
-    id: "library-management",
-    title: "LIBRARY MANAGEMENT SYSTEM",
-    category: "Python / OOP / CSV Data",
+    id: "library-management-system",
+    title: "Library Management System",
+    category: "Python / OOP",
     year: "2024",
-    shortDescription: "A Python console application demonstrating Object-Oriented Programming (OOP) principles, modular architecture, and file-based book inventory operations.",
-    overview: "A modular Python system for cataloging library books, issuing titles to members, accepting returns, and modifying inventory records via a menu console.",
-    context: "Python Application / Modular OOP Project",
-    modules: ["Book.py (Library Class)", "Members.py (Student Class)", "Main Menu Program", "CSV Inventory Storage"],
-    flowchart: [
-      "Console Menu Launch",
-      "User Action Selection",
-      "OOP Class Execution",
-      "Availability Array Update",
-      "CSV File Persistence"
-    ],
-    problem: "Small institutional libraries need a simple, reliable tool to manage book cataloging and borrowing without heavy commercial software.",
-    approach: "Decoupled application logic into modular Python classes (`Library`, `Student`, `Book.py`, `Members.py`) with CSV file persistence.",
-    solution: "Created a structured Python program supporting core operations: Add, Modify, Delete, Search, List, Issue, and Return books.",
-    technologies: ["Python 3", "Object-Oriented Programming (OOP)", "File I/O / CSV Handling", "IDLE / Terminal", "Modular Architecture"],
-    features: [
-      "Menu-driven interface supporting List, Add, Modify, Delete, Search, Issue, and Return",
-      "Add new book records with author, title, and availability attributes",
-      "Modify existing book records and delete retired titles from inventory",
-      "Search book titles with immediate availability verification",
-      "Modular class architecture split into dedicated Python files"
-    ],
-    howItWorks: "1. Program instantiates Library and Student objects.\n2. Menu prompts user to select action (List, Issue, Return, Add, Search, Delete).\n3. OOP methods execute selected logic and update CSV records immediately.",
-    challenges: "Handling concurrent borrow requests and preventing duplicate book issuing in program memory.",
-    learning: "Deepened practical understanding of Object-Oriented Programming (Classes, Methods, Encapsulation) and Python File I/O.",
-    myContribution: "Designed OOP class abstractions, structured modular files (`Book.py`, `Members.py`), and wrote menu loop logic.",
+    role: "Python Developer",
+    featured: false,
+    outcome: "A console app for a small library: add, modify, delete, search, list, issue and return books, backed by CSV files.",
+    why: "Small libraries need reliable book and member inventory tracking without heavyweight database servers.",
+    whatIDid: "Designed the modular OOP classes (Book.py, Members.py), wrote file I/O operations against persistent CSV files, and built the terminal menu loop.",
+    stack: ["Python 3", "OOP", "File I/O", "CSV"],
+    technologies: ["Python", "OOP", "Data Structures"],
+    result: "Case study available",
+    learned: "Object-oriented program architecture, file stream error handling, modular Python packages.",
+    visualType: "code",
     githubUrl: null,
     liveUrl: null,
-    faq: [
-      {
-        q: "What technologies were used?",
-        a: "Python 3, Object-Oriented Programming (OOP), Modular Files (`Book.py`, `Members.py`), and CSV Data Handling."
-      },
-      {
-        q: "What operations does it perform?",
-        a: "Add book, Modify book, Delete book, Search book, List all books, Issue book, Return book."
-      }
-    ]
+    terminal: {
+      title: "PYTHON OOP // TERMINAL SHELL",
+      rightLabel: "CLI MENU",
+      lines: [
+        { type: "command", text: "$ python main.py" },
+        { type: "menu", text: "[1] List Books | [2] Issue Book | [3] Return | [4] Add Book" },
+        { type: "executing", text: "> Executing: Library.issue_book(book_id=\"B104\", member_id=\"M201\")" },
+        { type: "success", text: ">> Success: Updated availability to False in memory catalog" },
+        { type: "detail", text: ">> CSV sync: records.csv updated atomically via file I/O" }
+      ],
+      footerTags: ["MODULAR CLASS ARCHITECTURE", "PERSISTENT CSV STORAGE"]
+    }
   }
 ];

@@ -4,21 +4,42 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
+  darkMode: ['selector', '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
-        bgDark: '#050505',
-        cardDark: '#0a0a0a',
-        borderDark: '#333333',
-        textMuted: '#b5b5b5',
+        'bg-base': 'var(--bg-base)',
+        'bg-surface': 'var(--bg-surface)',
+        'bg-elevated': 'var(--bg-elevated)',
+        ink: {
+          DEFAULT: 'var(--text-primary)',
+          muted: 'var(--text-muted)',
+          dim: 'var(--text-dim)',
+        },
+        hairline: {
+          DEFAULT: 'var(--border-hairline)',
+          strong: 'var(--border-strong)',
+        },
+        accent: {
+          DEFAULT: 'var(--accent)',
+          contrast: 'var(--accent-contrast)',
+          subtle: 'var(--accent-subtle)',
+        },
       },
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        heading: ['Manrope', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        sans: ['Instrument Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['Geist Mono', 'Commit Mono', 'monospace'],
+        serif: ['Instrument Serif', 'Georgia', 'serif'],
       },
-      animation: {
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      borderRadius: {
+        DEFAULT: '14px',
+        pane: '24px',
+        item: '14px',
+        pill: '999px',
+        full: '999px',
+      },
+      boxShadow: {
+        glass: 'var(--glass-shadow)',
       },
     },
   },

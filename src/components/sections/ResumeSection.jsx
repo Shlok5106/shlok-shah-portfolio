@@ -1,12 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Eye, Download } from 'lucide-react';
-import { profileData } from '../../data/profileData';
+import { Eye, Download, Sparkles, ArrowRight } from 'lucide-react';
+import { RESUME_URL } from '../../data/profileData';
 import { fadeInUp, staggerContainer } from '../../utils/motionVariants';
 
 export default function ResumeSection({ onOpenResumeModal }) {
   return (
-    <section id="resume" className="py-28 relative bg-[#050505] text-white border-t border-b border-[#333333]">
+    <section id="resume" className="py-28 relative bg-[#000000] text-white border-b border-[#262626]">
       <motion.div
         variants={staggerContainer}
         initial="hidden"
@@ -15,40 +15,45 @@ export default function ResumeSection({ onOpenResumeModal }) {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
       >
         
-        <div className="rounded-3xl p-8 sm:p-14 border border-[#333333] relative overflow-hidden bg-[#0A0A0A]">
+        <div className="bg-[#0a0a0a] rounded-3xl p-8 sm:p-14 border border-[#262626] relative overflow-hidden transition-all duration-300">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 font-sans">
             
             <motion.div variants={fadeInUp} custom={0} className="lg:col-span-8 space-y-4">
-              <span className="font-mono text-xs font-bold text-[#777777] uppercase tracking-widest block">
-                OFFICIAL DOCUMENTATION
-              </span>
-              <h2 className="text-3xl sm:text-5xl font-extrabold font-heading text-white tracking-tight uppercase">
-                WANT THE FULL STORY?
+              <div className="inline-flex items-center gap-2 font-mono text-xs text-white uppercase tracking-widest px-3 py-1 rounded-full bg-[#111111] border border-[#262626]">
+                <Sparkles className="w-3.5 h-3.5" /> BUILDING · LEARNING · CREATING
+              </div>
+              
+              <h2 className="text-3xl sm:text-5xl font-extrabold font-heading text-white tracking-tight">
+                Want to know more about my journey?
               </h2>
-              <p className="text-[#B5B5B5] text-base max-w-xl leading-relaxed font-sans">
-                Review Shlok Shah's official resume covering B.Tech Information Technology academic records, Radixweb MERN internship, Pruthvi Infotech web dev experience, and project metrics.
+
+              <p className="text-[#a3a3a3] text-base max-w-2xl leading-relaxed">
+                Review Shlok Shah's complete resume detailing B.Tech Computer Science & Engineering academic achievements, Radixweb MERN internship, Pruthvi Infotech web projects, and AI/ML project case studies.
               </p>
             </motion.div>
 
-            <motion.div variants={fadeInUp} custom={1} className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-4 font-mono text-xs">
+            <motion.div variants={fadeInUp} custom={1} className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 font-sans text-sm">
               <motion.button
-                whileTap={{ scale: 0.96 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={onOpenResumeModal}
-                className="w-full py-4 px-6 rounded-2xl btn-bw-primary flex items-center justify-center gap-2 group"
+                className="w-full py-4 px-6 rounded-2xl bg-accent text-accent-contrast hover:bg-accent-hover flex items-center justify-center gap-2 font-bold transition-colors shadow-[0_0_20px_rgba(140,200,255,0.25)]"
               >
                 <Eye className="w-4 h-4" />
-                VIEW RESUME <span className="arrow-shift">→</span>
+                <span>View Interactive Resume</span>
+                <ArrowRight className="w-4 h-4" />
               </motion.button>
 
               <motion.a
-                whileTap={{ scale: 0.96 }}
-                href={profileData.resumePath}
-                download="Resume_Shlok_Shah.pdf"
-                className="w-full py-4 px-6 rounded-2xl btn-bw-secondary flex items-center justify-center gap-2"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                href={RESUME_URL}
+                download="Shlok_Shah_Resume.pdf"
+                className="w-full py-4 px-6 rounded-2xl bg-[#0a0a0a] text-white border border-[#262626] hover:bg-[#111111] hover:border-[#404040] flex items-center justify-center gap-2 font-mono text-xs font-bold transition-colors"
               >
-                <Download className="w-4 h-4" />
-                DOWNLOAD RESUME ↓
+                <Download className="w-4 h-4 text-white" />
+                <span>Download PDF Resume</span>
               </motion.a>
             </motion.div>
 

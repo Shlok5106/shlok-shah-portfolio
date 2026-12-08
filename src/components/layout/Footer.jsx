@@ -1,4 +1,5 @@
 import React from 'react';
+import Container from '../primitives/Container';
 import { profileData } from '../../data/profileData';
 
 export default function Footer() {
@@ -7,49 +8,52 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#000000] border-t border-[#333333] pt-16 pb-12 text-[#B5B5B5] font-mono text-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
-        <div className="flex flex-col md:flex-row items-start justify-between gap-8 pb-12 border-b border-[#333333]">
-          
-          <div className="space-y-2">
-            <h3 className="font-heading font-extrabold text-2xl text-white tracking-wider uppercase">
-              SHLOK SHAH
-            </h3>
-            <p className="text-[#777777] text-xs font-mono uppercase">
-              SOFTWARE & WEB DEVELOPER
-            </p>
+    <footer className="border-t border-[#262626] bg-[#000000] py-12 text-[#A3A3A3] font-sans text-xs">
+      <Container>
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-[#0a0a0a] border border-[#262626] flex items-center justify-center text-[11px] font-extrabold text-white">
+              SS
+            </div>
+            <div className="flex flex-col text-left">
+              <span className="text-white font-extrabold tracking-wide uppercase text-sm">
+                {profileData.name}
+              </span>
+              <span className="text-[11px] text-[#737373]">
+                B.Tech CSE Student · Radixweb Intern · &copy; {new Date().getFullYear()}
+              </span>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 sm:gap-8 text-xs font-semibold">
-            <a href={profileData.socials.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors uppercase tracking-wider">
-              GITHUB
+          <div className="flex items-center gap-6 text-xs">
+            <a
+              href={profileData.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#A3A3A3] hover:text-white transition-colors"
+            >
+              GitHub
             </a>
-            <a href={profileData.socials.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors uppercase tracking-wider">
-              LINKEDIN
+            <a
+              href={profileData.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#A3A3A3] hover:text-white transition-colors"
+            >
+              LinkedIn
             </a>
-            <a href={profileData.socials.email} className="hover:text-white transition-colors uppercase tracking-wider">
-              EMAIL
-            </a>
-            <a href={profileData.resumePath} download="Resume_Shlok_Shah.pdf" className="hover:text-white transition-colors uppercase tracking-wider">
-              RESUME
-            </a>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="hover:text-cyan-400 transition-colors flex items-center gap-1.5 text-white font-medium"
+              aria-label="Back to top"
+            >
+              <span>Back to top</span>
+              <span className="font-mono">↑</span>
+            </button>
           </div>
-
         </div>
-
-        <div className="flex items-center justify-between text-xs text-[#777777]">
-          <span>© 2026 SHLOK SHAH. ALL RIGHTS RESERVED.</span>
-
-          <button
-            onClick={scrollToTop}
-            className="hover:text-white transition-colors uppercase tracking-wider"
-          >
-            TOP ↑
-          </button>
-        </div>
-
-      </div>
+      </Container>
     </footer>
   );
 }

@@ -1,186 +1,223 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Download, ChevronLeft, ChevronRight, ShieldCheck, AlertCircle } from 'lucide-react';
+import { Download, ExternalLink, ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { credentialsData } from '../../data/credentialsData';
-import { modalBackdrop, modalScaleIn } from '../../utils/motionVariants';
+import { precisionEase } from '../../utils/motionVariants';
 
 export default function CertificateModal({ certificate, onClose, onSelectCertificate }) {
-  const [loadError, setLoadError] = useState(false);
+  const [isZoomed, setIsZoomed] = useState(false);
+  const modalRef = useRef(null);
 
+  const validCerts = credentialsData.filter((c) => Boolean(c.file && !c.file.startsWith('TODO')));
+  const currValidIdx = validCerts.findIndex((c) => c.id === certificate?.id);
+
+  const handlePrev = useCallback(() => {
+    if (validCerts.length <= 1) return;
+    const prevIdx = (currValidIdx - 1 + validCerts.length) % validCerts.length;
+    setIsZoomed(false);
+    onSelectCertificate(validCerts[prevIdx]);
+  }, [currValidIdx, onSelectCertificate, validCerts]);
+
+  const handleNext = useCallback(() => {
+    if (validCerts.length <= 1) return;
+    const nextIdx = (currValidIdx + 1) % validCerts.length;
+    setIsZoomed(false);
+    onSelectCertificate(validCerts[nextIdx]);
+  }, [currValidIdx, onSelectCertificate, validCerts]);
+
+  // Keyboard navigation: Esc, Left Arrow, Right Arrow
   useEffect(() => {
-    setLoadError(false);
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        handlePrev();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        handleNext();
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [certificate, onClose]);
+  }, [onClose, handlePrev, handleNext]);
 
-  if (!certificate) return null;
+  // Trap focus inside modal
+  useEffect(() => {
+    modalRef.current?.focus();
+  }, []);
 
-  const currentIndex = credentialsData.findIndex(c => c.id === certificate.id || c.title === certificate.title);
-  
-  const handlePrev = () => {
-    const prevIdx = (currentIndex - 1 + credentialsData.length) % credentialsData.length;
-    onSelectCertificate(credentialsData[prevIdx]);
+  if (!certificate || !certificate.file) return null;
+
+  const isImage = (fileUrl) => {
+    if (!fileUrl) return false;
+    const lower = fileUrl.toLowerCase();
+    return lower.endsWith('.png') || lower.endsWith('.jpg') || lower.endsWith('.jpeg') || lower.endsWith('.webp');
   };
 
-  const handleNext = () => {
-    const nextIdx = (currentIndex + 1) % credentialsData.length;
-    onSelectCertificate(credentialsData[nextIdx]);
-  };
-
-  const handleOpenNewTab = () => {
-    if (certificate.file) {
-      window.open(certificate.file, "_blank", "noopener,noreferrer");
-    }
-  };
-
-  const isImage = certificate.file && (
-    certificate.file.toLowerCase().endsWith('.png') ||
-    certificate.file.toLowerCase().endsWith('.jpg') ||
-    certificate.file.toLowerCase().endsWith('.jpeg') ||
-    certificate.file.toLowerCase().endsWith('.webp')
-  );
+  const imageMode = isImage(certificate.file);
 
   return (
     <AnimatePresence>
-      <motion.div
-        variants={modalBackdrop}
-        initial="hidden"
-        animate="visible"
-        exit="exit"
-        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md"
-        onClick={onClose}
-      >
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-hidden">
+        
+        {/* Backdrop */}
         <motion.div
-          variants={modalScaleIn}
-          initial="hidden"
-          animate="visible"
-          exit="exit"
-          className="relative w-full max-w-5xl bg-[#050505] border border-[#333333] rounded-3xl shadow-2xl overflow-hidden flex flex-col h-[92vh] max-h-[92vh] text-white"
-          onClick={(e) => e.stopPropagation()}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          onClick={onClose}
+          className="fixed inset-0 bg-black/85 backdrop-blur-md"
+          aria-hidden="true"
+        />
+
+        {/* Modal Window */}
+        <motion.div
+          ref={modalRef}
+          tabIndex={-1}
+          initial={{ opacity: 0, scale: 0.95, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.95, y: 12 }}
+          transition={{ duration: 0.3, ease: precisionEase }}
+          className="relative w-full max-w-5xl h-[92vh] bg-[#0A0A0A] border border-[#262626] rounded-2xl sm:rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.9)] flex flex-col z-10 overflow-hidden font-sans outline-none"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cert-viewer-title"
         >
-          
-          {/* Header Bar */}
-          <div className="p-4 sm:p-6 bg-[#000000] border-b border-[#333333] flex items-center justify-between gap-4 shrink-0 font-mono text-xs">
-            <div className="space-y-1 overflow-hidden">
-              <div className="flex items-center gap-2 text-[#777777]">
-                <ShieldCheck className="w-4 h-4 text-white shrink-0" />
-                <span className="uppercase truncate">
-                  Credential {currentIndex >= 0 ? currentIndex + 1 : 1} of {credentialsData.length} · {certificate.type}
+          {/* Header */}
+          <header className="px-5 sm:px-8 py-4 border-b border-[#262626] bg-[#050505] flex items-center justify-between gap-4 shrink-0">
+            <div className="space-y-1 min-w-0">
+              <div className="flex items-center gap-2.5 text-xs text-[#A3A3A3]">
+                <span className="text-cyan-400 font-mono font-medium uppercase tracking-wider text-[11px]">
+                  {certificate.category}
                 </span>
+                <span className="text-[#404040]">·</span>
+                <span className="truncate">{certificate.issuer}</span>
+                {certificate.date && !certificate.date.startsWith('TODO') && (
+                  <>
+                    <span className="text-[#404040]">·</span>
+                    <span className="text-[#737373] font-mono text-[11px]">{certificate.date}</span>
+                  </>
+                )}
               </div>
-              <h3 className="font-heading font-extrabold text-base sm:text-2xl text-white tracking-tight truncate uppercase">
+              <h2 id="cert-viewer-title" className="text-lg sm:text-xl text-white font-medium tracking-tight truncate">
                 {certificate.title}
-              </h3>
+              </h2>
             </div>
 
-            <button
-              onClick={onClose}
-              className="p-2.5 rounded-full bg-[#111111] hover:bg-white hover:text-black text-white border border-[#333333] transition-colors shrink-0 focus:outline-none"
-              aria-label="Close viewer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Action Controls Bar */}
-          <div className="px-4 py-3 bg-[#0A0A0A] border-b border-[#333333] flex flex-wrap items-center justify-between gap-3 shrink-0 font-mono text-xs">
-            <div className="text-[#B5B5B5] truncate">
-              Issuer: <span className="text-white font-bold">{certificate.issuer}</span> ({certificate.date})
-            </div>
-
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
+              {/* Prev / Next Header Buttons */}
               <button
-                onClick={handleOpenNewTab}
-                className="px-3.5 py-2 rounded-xl btn-bw-primary flex items-center gap-1.5 text-xs font-bold"
+                type="button"
+                onClick={handlePrev}
+                title="Previous certificate (Left Arrow)"
+                className="w-8 h-8 rounded-full bg-[#111111] border border-[#262626] hover:border-[#404040] hover:text-cyan-400 text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                aria-label="Previous certificate"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
-                OPEN IN NEW TAB ↗
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                title="Next certificate (Right Arrow)"
+                className="w-8 h-8 rounded-full bg-[#111111] border border-[#262626] hover:border-[#404040] hover:text-cyan-400 text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                aria-label="Next certificate"
+              >
+                <ChevronRight className="w-4 h-4" />
               </button>
 
-              {certificate.file && (
-                <a
-                  href={certificate.file}
-                  download
-                  className="px-3.5 py-2 rounded-xl btn-bw-secondary flex items-center gap-1.5 text-xs font-bold"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  DOWNLOAD ↓
-                </a>
-              )}
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-8 h-8 rounded-full bg-[#111111] border border-[#262626] hover:border-[#404040] hover:text-white text-[#A3A3A3] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ml-1"
+                aria-label="Close document viewer (Esc)"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
-          </div>
+          </header>
 
-          {/* Document Viewing Area */}
-          <div className="flex-1 bg-[#000000] p-2 sm:p-4 relative overflow-hidden flex items-center justify-center">
-            
-            {loadError ? (
-              <div className="p-8 rounded-2xl bg-[#0A0A0A] border border-[#333333] text-center space-y-4 max-w-md">
-                <AlertCircle className="w-10 h-10 text-white mx-auto" />
-                <div className="space-y-1">
-                  <h4 className="font-heading font-bold text-lg text-white uppercase">
-                    Certificate could not be loaded.
-                  </h4>
-                  <p className="text-xs text-[#777777] font-mono">
-                    The document could not be rendered directly in the inline frame.
-                  </p>
-                </div>
-
-                <button
-                  onClick={handleOpenNewTab}
-                  className="px-6 py-3 rounded-xl btn-bw-primary inline-flex items-center gap-2 font-mono text-xs"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  OPEN IN NEW TAB ↗
-                </button>
-              </div>
-            ) : isImage ? (
-              <div className="w-full h-full flex items-center justify-center p-2">
+          {/* Viewer Area */}
+          <div className="flex-1 bg-[#000000] p-3 sm:p-6 overflow-hidden flex items-center justify-center relative">
+            {imageMode ? (
+              <div
+                onClick={() => setIsZoomed((prev) => !prev)}
+                className={`w-full h-full flex items-center justify-center overflow-auto rounded-xl bg-[#050505] border border-[#262626] p-2 select-none ${
+                  isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
+                }`}
+                title={isZoomed ? 'Click to zoom out' : 'Click to zoom in'}
+              >
                 <img
                   src={certificate.file}
                   alt={certificate.title}
-                  onError={() => setLoadError(true)}
-                  className="max-h-full max-w-full object-contain rounded-xl border border-[#333333] shadow-2xl"
+                  className={`object-contain transition-transform duration-300 rounded-lg ${
+                    isZoomed ? 'scale-150 max-w-none' : 'max-h-full max-w-full'
+                  }`}
                 />
               </div>
             ) : (
-              <iframe
-                src={certificate.file}
-                title={certificate.title}
-                onError={() => setLoadError(true)}
-                className="w-full h-full border-0 rounded-xl bg-white shadow-2xl"
-              />
+              <div className="w-full h-full rounded-xl border border-[#262626] bg-[#050505] overflow-hidden">
+                <iframe
+                  src={`${certificate.file}#toolbar=1&navpanes=0`}
+                  title={certificate.title}
+                  className="w-full h-full rounded-xl bg-bg-elevated"
+                />
+              </div>
             )}
 
+            {/* Floating zoom indicator for images */}
+            {imageMode && (
+              <button
+                type="button"
+                onClick={() => setIsZoomed((prev) => !prev)}
+                className="absolute bottom-6 right-6 px-3 py-1.5 rounded-full bg-[#111111]/90 backdrop-blur-md border border-[#262626] text-xs text-white hover:text-cyan-400 flex items-center gap-1.5 shadow-lg transition-colors font-mono"
+              >
+                {isZoomed ? <ZoomOut className="w-3.5 h-3.5" /> : <ZoomIn className="w-3.5 h-3.5" />}
+                <span>{isZoomed ? 'Reset' : 'Zoom'}</span>
+              </button>
+            )}
           </div>
 
-          {/* Footer Navigation Controls */}
-          <div className="p-4 bg-[#000000] border-t border-[#333333] flex items-center justify-between gap-4 shrink-0 font-mono text-xs">
-            <button
-              onClick={handlePrev}
-              className="px-4 py-2.5 rounded-xl btn-bw-secondary flex items-center gap-1.5"
-            >
-              <ChevronLeft className="w-4 h-4" />
-              PREVIOUS
-            </button>
+          {/* Footer Controls */}
+          <footer className="px-5 sm:px-8 py-3.5 border-t border-[#262626] bg-[#050505] flex flex-wrap items-center justify-between gap-3 text-xs text-[#A3A3A3] shrink-0 font-sans">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[11px] text-[#737373]">
+                {currValidIdx + 1} of {validCerts.length}
+              </span>
+              <span className="hidden sm:inline text-[#404040]">·</span>
+              <span className="hidden sm:inline text-[#737373] text-[11px]">
+                Navigate with ← and → keys, Esc to close
+              </span>
+            </div>
 
-            <span className="text-[#777777] hidden sm:inline text-center">
-              Use navigation buttons or ESC to close
-            </span>
+            <div className="flex items-center gap-2.5">
+              <a
+                href={certificate.file}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3.5 py-1.5 rounded-full bg-[#111111] border border-[#262626] hover:border-[#404040] hover:text-white text-[#A3A3A3] flex items-center gap-1.5 transition-colors font-medium"
+              >
+                <span>Open in new tab</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
 
-            <button
-              onClick={handleNext}
-              className="px-4 py-2.5 rounded-xl btn-bw-secondary flex items-center gap-1.5"
-            >
-              NEXT
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
+              <a
+                href={certificate.file}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-1.5 rounded-full bg-accent text-accent-contrast hover:bg-accent-hover flex items-center gap-1.5 font-bold transition-colors shadow-[0_0_15px_rgba(140,200,255,0.25)]"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download</span>
+              </a>
+            </div>
+          </footer>
 
         </motion.div>
-      </motion.div>
+      </div>
     </AnimatePresence>
   );
 }

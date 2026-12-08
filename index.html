@@ -1,47 +1,63 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth dark" data-theme="dark" style="color-scheme: dark;">
   <head>
     <meta charset="UTF-8" />
-    <!-- Favicon declarations with cache busting -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2026" />
-    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=2026" />
-    <link rel="apple-touch-icon" href="/favicon.svg?v=2026" />
+    <!-- Permanent Dark Theme Initialization (Runs before first paint, zero flash) -->
+    <script>
+      document.documentElement.classList.add('dark');
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.style.colorScheme = 'dark';
+      try {
+        localStorage.removeItem('shlok-theme');
+      } catch (e) {}
+    </script>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shlok Shah — Software Engineer &amp; Systems Developer</title>
     
-    <title>Shlok Shah | Software & Web Developer</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Personal portfolio of Shlok Shah - Computer Science Engineering student at Indus University, Software Developer, MERN Stack intern at Radixweb, and Data Analytics professional." />
-    <meta name="keywords" content="Shlok Shah, Software Developer, Web Developer, MERN Stack Developer, Data Analytics, Indus University, Power BI, React Developer, Python Developer" />
+    <!-- SEO & Metadata -->
+    <meta name="description" content="Precision engineering portfolio of Shlok Shah — B.Tech CSE student at Indus University (GPA 8.5/10), former MERN Stack intern at Radixweb. Applied work in machine learning pipelines, full-stack systems, and IoT." />
+    <meta name="keywords" content="Shlok Shah, Software Engineer, Full-Stack Developer, MERN Stack, React 19, Python, Machine Learning, Power BI, Indus University, Radixweb, Portfolio" />
     <meta name="author" content="Shlok Shah" />
-    <link rel="canonical" href="https://shlokshah.com" />
-    
-    <!-- Open Graph / Facebook -->
+    <link rel="canonical" href="https://shlokshah.live" />
+    <meta name="theme-color" id="meta-theme-color" content="#06070A" />
+
+    <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://shlokshah.com" />
-    <meta property="og:title" content="Shlok Shah | Software & Web Developer" />
-    <meta property="og:description" content="Explore projects in MERN Stack, IoT, Android, Power BI, and Machine Learning by Shlok Shah." />
+    <meta property="og:url" content="https://shlokshah.live" />
+    <meta property="og:title" content="Shlok Shah — Software Engineer &amp; Full-Stack Developer" />
+    <meta property="og:description" content="Portfolio of Shlok Shah: B.Tech CSE student at Indus University (GPA 8.5/10), former MERN Stack intern at Radixweb. Applied machine learning pipelines, full-stack React systems, and IoT." />
+    <meta property="og:image" content="https://shlokshah.live/og-image.svg" />
     
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://shlokshah.com" />
-    <meta property="twitter:title" content="Shlok Shah | Software & Web Developer" />
-    <meta property="twitter:description" content="Explore projects in MERN Stack, IoT, Android, Power BI, and Machine Learning by Shlok Shah." />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shlok Shah — Software Engineer &amp; Full-Stack Developer" />
+    <meta name="twitter:description" content="Portfolio of Shlok Shah: B.Tech CSE student at Indus University (GPA 8.5/10), former MERN Stack intern at Radixweb. Applied machine learning pipelines, full-stack React systems, and IoT." />
+    <meta name="twitter:image" content="https://shlokshah.live/og-image.svg" />
 
-    <!-- Google Fonts: Inter (Body/UI) & Manrope (Headings) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- JSON-LD Structured Data for Person -->
+    <!-- Fonts: Inter, JetBrains Mono, Instrument Sans with font-display: swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Shlok Shah",
-      "jobTitle": "Software & Web Developer",
-      "url": "https://shlokshah.com",
-      "description": "Computer Science Engineering student with hands-on experience in software development, web technologies, and data analysis.",
+      "jobTitle": "Software Engineer & MERN Stack Intern",
+      "url": "https://shlokshah.live",
+      "email": "mailto:shlokshah5106@gmail.com",
+      "telephone": "+91 8866686993",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ahmedabad",
+        "addressCountry": "India"
+      },
       "alumniOf": {
         "@type": "EducationalOrganization",
         "name": "Indus University"
@@ -57,7 +73,11 @@
     }
     </script>
   </head>
-  <body class="bg-[#050505] text-white font-sans antialiased selection:bg-white selection:text-black overflow-x-hidden min-h-screen">
+  <body class="bg-bg-base text-ink font-sans antialiased selection:bg-accent selection:text-accent-contrast overflow-x-hidden min-h-screen">
+    <!-- Accessibility Landmark: Skip to Content -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-accent focus:text-accent-contrast focus:outline-none focus:ring-2 focus:ring-ink">
+      Skip to content
+    </a>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
